@@ -5,7 +5,7 @@
       "id": "family",
       "assumptions": "Mirrored u''=Q u with core -1, exterior 4, continuous u and derivative, even centre and exterior decay. First nodeless static branch. Fixed nondecreasing q in [-1,4] from the inner edge, including plateaus, jumps and endpoint atoms. T has CDF (q+1)/5 extended right-continuously on [0,1]. H=a+ew, e=(4-integral q)/5, alpha=atan(2).",
       "quantifiers": "Every such q and every real 0<w<=1/2, including degenerate T",
-      "conclusion": "H=alpha+2 Var(T) w^2+R, -40 w^3/81 <= R <= 4 w^3/27. Constants are nonsharp.",
+      "conclusion": "H=alpha+2 Var(T) w^2+R, -40 w^3/81 <= R <= 4 w^3/27. No claim that the constants are optimal.",
       "label": "thm:uniform",
       "read": "Follow the quadrant comparison, cancellation and two integrals in sec:branch. Finite examples only in the TSV.",
       "evidence_files": [

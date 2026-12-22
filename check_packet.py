@@ -76,7 +76,7 @@ def check_claims():
     require(not expected, "missing claim")
     # Register the complete reviewed wording, independently of the file inventory.
     canonical = json.dumps(doc, sort_keys=True).encode()
-    require(sha256(canonical).hexdigest() == "1c6a06d7373598325aa1b69e062abd3e215fa6e0a94210f8baa78bca1fb5473e", "changed claim text")
+    require(sha256(canonical).hexdigest() == "47bfdc09817e229f2ca40ae0069e9b9755f2119e1fc83865f93a83abc2e7690d", "changed claim text")
 
 
 def main():
