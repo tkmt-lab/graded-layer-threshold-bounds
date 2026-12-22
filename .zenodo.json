@@ -1,0 +1,13 @@
+{
+  "title": "A uniform error bound for the quadratic approximation to a static threshold in nondecreasing layers",
+  "upload_type": "publication",
+  "publication_type": "article",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Takimoto, Tatsuhiko"
+    }
+  ],
+  "description": "For every fixed nondecreasing profile in [-1,4] and every real 0<w<=1/2, the first even, nodeless static branch of the mirrored problem (core -1, exterior 4) has equal-area half-width H=atan(2)+2 Var(T) w^2+R with -40 w^3/81 <= R <= 4 w^3/27. The uniform bounds tighten both ends of the elementary interval 0 <= H-atan(2) <= (5/2) Var(T) w^2 exactly when w < (27/8) Var(T). The quadratic correction can be recovered from known scattering formulas by fixing the phase origin and imposing centre symmetry and exterior decay. The symmetric cubic has coefficient 1/10 and -w^3/32<R<0. Analytic phase comparison for the family, rational replay of 30 rows and four closed intervals for the cubic. On 2026-12-22, Lean 4.35.0 type-checked seven declarations on cubic algebra and conditional width bounds. Each depends only on propext, Classical.choice and Quot.sound. Neither the family theorem nor the cubic remainder bound is formalized. AI assisted with derivations, source comparison, code and writing. Article and data under CC BY 4.0, software under Apache-2.0.",
+  "license": "cc-by-4.0"
+}

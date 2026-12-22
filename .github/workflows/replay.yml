@@ -1,0 +1,13 @@
+name: Replay
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -B check_packet.py
+          python3 -OB check_packet.py
+          sha256sum -c MANIFEST.sha256

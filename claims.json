@@ -1,0 +1,84 @@
+{
+  "model": "Mirrored u''=Q u with core -1, exterior 4, continuous u and derivative, even centre and exterior decay. First nodeless static branch. Fixed nondecreasing q in [-1,4] from the inner edge, including plateaus, jumps and endpoint atoms. T has CDF (q+1)/5 extended right-continuously on [0,1]. H=a+ew, e=(4-integral q)/5, alpha=atan(2).",
+  "claims": [
+    {
+      "id": "family",
+      "assumptions": "Mirrored u''=Q u with core -1, exterior 4, continuous u and derivative, even centre and exterior decay. First nodeless static branch. Fixed nondecreasing q in [-1,4] from the inner edge, including plateaus, jumps and endpoint atoms. T has CDF (q+1)/5 extended right-continuously on [0,1]. H=a+ew, e=(4-integral q)/5, alpha=atan(2).",
+      "quantifiers": "Every such q and every real 0<w<=1/2, including degenerate T",
+      "conclusion": "H=alpha+2 Var(T) w^2+R, -40 w^3/81 <= R <= 4 w^3/27. Constants are nonsharp.",
+      "label": "thm:uniform",
+      "read": "Follow the quadrant comparison, cancellation and two integrals in sec:branch. Finite examples only in the TSV.",
+      "evidence_files": [
+        "paper.tex",
+        "replay/numerical.tsv",
+        "replay/check_table.py"
+      ],
+      "reproduce": "python3 -B check_packet.py && python3 -OB check_packet.py"
+    },
+    {
+      "id": "phase",
+      "assumptions": "Mirrored u''=Q u with core -1, exterior 4, continuous u and derivative, even centre and exterior decay. First nodeless static branch. Fixed nondecreasing q in [-1,4] from the inner edge, including plateaus, jumps and endpoint atoms. T has CDF (q+1)/5 extended right-continuously on [0,1]. H=a+ew, e=(4-integral q)/5, alpha=atan(2).",
+      "quantifiers": "Each such q as w tends to zero from above",
+      "conclusion": "The known quadratic coefficient 2 Var(T) can be recovered with the phase origin, even centre and decay line.",
+      "label": "sec:prior",
+      "read": "Read sec:phase through sec:lm with BKU (4),(6),(9),(10) and LM (49)-(51), (59)-(61). Use regular transfer at zeros and jumps. Compare the interface and moment conventions with Wünsche (3.12), (4.17), (6.3)-(6.5). See sec:mp for the length convention.",
+      "evidence_files": [
+        "paper.tex",
+        "SOURCES.md"
+      ],
+      "reproduce": "python3 -B check_packet.py && python3 -OB check_packet.py"
+    },
+    {
+      "id": "sign",
+      "assumptions": "Mirrored u''=Q u with core -1, exterior 4, continuous u and derivative, even centre and exterior decay. First nodeless static branch. Fixed nondecreasing q in [-1,4] from the inner edge, including plateaus, jumps and endpoint atoms. T has CDF (q+1)/5 extended right-continuously on [0,1]. H=a+ew, e=(4-integral q)/5, alpha=atan(2).",
+      "quantifiers": "Constant q=0 at w=1/8",
+      "conclusion": "R=19/200-atan(2/21)>0.",
+      "label": "sec:zero",
+      "read": "Compare the alternating series estimate with attack().",
+      "evidence_files": [
+        "paper.tex",
+        "replay/check.py"
+      ],
+      "reproduce": "python3 -B check_packet.py && python3 -OB check_packet.py"
+    },
+    {
+      "id": "cubic",
+      "assumptions": "Mirrored u''=Q u with core -1, exterior 4, continuous u and derivative, even centre and exterior decay. First nodeless static branch. Fixed nondecreasing q in [-1,4] from the inner edge, including plateaus, jumps and endpoint atoms. T has CDF (q+1)/5 extended right-continuously on [0,1]. H=a+ew, e=(4-integral q)/5, alpha=atan(2).",
+      "quantifiers": "Every real 0<w<=1/2 for q(1-s)=4-15s^2+10s^3",
+      "conclusion": "e=1/2, H=alpha+w^2/10+R, -w^3/32<R<0.",
+      "label": "prop:cubic",
+      "read": "For the local expansion see the conversion of Lekner and Dorf (24)-(25) in sec:cubic. For the full interval read eq:det through tab:cert including the analytic tail. Replay both determinant intervals in all four boxes.",
+      "evidence_files": [
+        "paper.tex",
+        "SOURCES.md",
+        "replay/certificate.json",
+        "replay/verify.py"
+      ],
+      "reproduce": "python3 -B check_packet.py && python3 -OB check_packet.py"
+    },
+    {
+      "id": "formal",
+      "assumptions": "Mirrored u''=Q u with core -1, exterior 4, continuous u and derivative, even centre and exterior decay. First nodeless static branch. Fixed nondecreasing q in [-1,4] from the inner edge, including plateaus, jumps and endpoint atoms. T has CDF (q+1)/5 extended right-continuously on [0,1]. H=a+ew, e=(4-integral q)/5, alpha=atan(2).",
+      "quantifiers": "For every 0<w<=1/2 in an ordered field, assuming H-alpha=w^2/10+R and -19w^3/504<=R<=w^3/84",
+      "conclusion": "w^2/16<H-alpha<w^2/8.",
+      "label": "sec:lean",
+      "read": "Inspect widthBounds and fromRemainder. The seven declarations also cover specific polynomial identities, rational sums and the zero control. Python checks names and moments only. On 2026-12-22, Lean 4.35.0 type-checked seven declarations on cubic algebra and conditional width bounds. Each depends only on propext, Classical.choice and Quot.sound. Neither the family theorem nor the cubic remainder bound is formalized.",
+      "evidence_files": [
+        "paper.tex",
+        "formal/Cubic.lean"
+      ],
+      "reproduce": "python3 -B check_packet.py && python3 -OB check_packet.py"
+    }
+  ],
+  "not_claimed": [
+    "Optimal constants or a universal error sign",
+    "Improvement over the elementary bounds on both sides for w >= (27/8) Var(T)",
+    "Priority or a new quadratic coefficient",
+    "Other ratios, nonmonotone profiles or w>1/2",
+    "Dynamics or a numerical fit to smooth acoustic trials",
+    "Formal proofs of the family theorem or strict cubic bound"
+  ],
+  "unfinished": [
+    "Human peer review remains outstanding."
+  ]
+}

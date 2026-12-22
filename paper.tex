@@ -1,0 +1,595 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\E}{\mathbb E}
+\newcommand{\step}{q_{\rm st}}
+% BEGIN computed data
+\newcommand{\wMax}{1/2}
+\newcommand{\cTwo}{1/10}
+\newcommand{\familyBounds}{-(40/81)w^3\le R\le (4/27)w^3}
+\newcommand{\signedBounds}{-w^3/32<R<0}
+\newcommand{\degree}{12}
+\newcommand{\majorant}{6561}
+\newcommand{\certRows}{%
+$[0,1/8]$ & $ 57/1000$ & $ 62/625$\\
+$[1/8,1/4]$ & $ 127/2000$ & $ 1137/10000$\\
+$[1/4,3/8]$ & $ 143/2000$ & $ 649/5000$\\
+$[3/8,1/2]$ & $ 161/2000$ & $ 92/625$\\
+}
+% END computed data
+\title{A uniform error bound for the quadratic approximation\\
+to a static threshold in nondecreasing layers}
+\author{Tatsuhiko Takimoto}
+\date{Version 1.0.0 \enspace$\cdot$\enspace 2026-12-23}
+\begin{document}
+\maketitle
+\begin{abstract}
+How accurately does the thin-layer correction predict the half-width at
+which an even, nodeless static mode appears? We consider a mirrored core
+of unit wavenumber, with exterior decay rate two. Across each layer of
+thickness $w$ the coefficient of $u''=qu$ is nondecreasing from $-1$ to
+$4$, possibly by jumps. Measured to the step of equal area, the critical
+half-width is $\arctan 2+2\Var(T)w^2+R$, where $T$ has distribution
+function $(q+1)/5$ in the rescaled layer. We prove
+$\familyBounds$ uniformly for $0<w\le\wMax$. The quadratic term can be
+recovered from known scattering formulas. The error can have either sign.
+For a symmetric cubic profile a rational interval calculation gives
+$\signedBounds$ on the same interval.
+\end{abstract}
+
+\section{The error for a family of layers}\label{sec:family}
+
+Replacing a transition by a step requires a choice of position. Matching
+the integral of the coefficient removes the first-order change in the
+critical half-width. The next correction depends on how spread out the
+transition is. We seek a bound on the error after this correction that
+can be used without controlling the slope of the profile.
+
+\subsection{The static problem}\label{sec:model}
+Use the inverse core wavenumber as the unit of length. In the coordinate
+$x$ the equation on the right half-line is
+\[
+ u_{xx}=Q(x)u,\qquad
+ Q(x)=
+ \begin{cases}
+ -1 & 0<x<a,\\
+ q((x-a)/w) & a<x<a+w,\\
+ 4 & x>a+w .
+ \end{cases}
+\]
+Reflect $Q$ across $x=0$. We seek a nonzero even solution with $u_x(0)=0$
+that decays at infinity. Both $u$ and $u_x$ are continuous through every
+interface, $u_x$ is locally absolutely continuous, and the equation holds
+almost everywhere. Here $a\ge0$ is the core half-width to be determined.
+The thickness $w$ is that of one layer. Its two coordinates are
+\[
+ t=(x-a)/w,\qquad s=(a+w-x)/w=1-t .
+\]
+Fix a nondecreasing profile $q:(0,1)\to[-1,4]$ independently of $w$.
+Flat pieces and jumps in the interior or at either end are allowed.
+Changing values on a null set does not affect the problem.
+
+Write $\step(t)=-1+5\,\mathbf{1}_{\{t\ge e\}}$ for the step with the same
+integral as $q$. Its position and the associated half-width are
+\begin{equation}\label{eq:area}
+ e=\frac{4-\int_0^1 q(t)\,dt}{5},\qquad H=a+ew,\qquad \alpha=\arctan 2 .
+\end{equation}
+Indeed, the step has integral $4-5e$. Extend $F=(q+1)/5$ by zero on the
+left and one on the right, using the right-continuous representative
+throughout, in particular $F(0)=F(0+)$ and $F(1)=1$. Let $T$ have
+distribution function $F$. Its endpoint masses are $F(0)$ and $1-F(1-)$.
+The tail formulas give
+\begin{equation}\label{eq:tails}
+ \E T=\int_0^1(1-F)=e,\qquad
+ \E T^2=2\int_0^1 t(1-F(t))\,dt .
+\end{equation}
+
+\begin{theorem}\label{thm:uniform}
+For every such profile, the first even, nodeless static branch continues
+from $a(0)=\alpha$ through every real $0<w\le\wMax$. On this branch
+\begin{equation}\label{eq:uniform}
+ H=\alpha+2\Var(T)w^2+R,\qquad \familyBounds .
+\end{equation}
+The bounds include $e=0$ and $e=1$.
+\end{theorem}
+We make no claim that the constants are optimal.
+
+\medskip\noindent\textbf{Comparison with the equal-area step.}
+Before extracting the quadratic term, the proof below gives
+$0\le D(s)\le 5w^2\int_0^s hP$. Since $H-\alpha=D(1)$ and
+$B=4\int_0^1 hP=2\Var(T)$ by \eqref{eq:B} and \eqref{eq:J}, throughout
+$0<w\le\wMax$ we have
+\[
+ 0\le H-\alpha\le (5/2)\Var(T)w^2
+ \quad\Longleftrightarrow\quad
+ -2\Var(T)w^2\le R\le (1/2)\Var(T)w^2 .
+\]
+For $\Var(T)>0$, \eqref{eq:uniform} improves the upper bound exactly when
+$w<(27/8)\Var(T)$ and the lower bound exactly when $w<(81/20)\Var(T)$.
+At each cutoff the corresponding bounds agree. Above it the elementary
+bound on that side is tighter. One can intersect the two intervals.
+Thus \eqref{eq:uniform} improves both sides exactly when $w<(27/8)\Var(T)$,
+or $w<27/160$ for the symmetric cubic with $\Var(T)=1/20$.
+If $\Var(T)=0$, the profile is a step and $R=0$.
+
+\subsection{Proof of the uniform estimate}\label{sec:branch}
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+Normalize the exterior solution to $u(x)=\exp[-2(x-a-w)]$.
+The inward state $(U,V)=(u,-u_x)$ obeys
+\begin{equation}\label{eq:state}
+ U_s=wV,\qquad V_s=wq(1-s)U,\qquad (U,V)(0)=(1,2).
+\end{equation}
+Thus $V$ is the derivative in inward dimensionless distance.
+In the maximum norm on $(U,V/2)$ the matrix has norm at most $2w$.
+Successive integration gives terms bounded by $(2ws)^n/n!$.
+The resulting absolutely continuous solution depends continuously on
+$w$ down to zero. Uniqueness follows by the same iteration on differences,
+also backwards, so the state never vanishes.
+
+Take the continuous angle $\phi=\arg(U+iV)$ starting at $\alpha$. Then
+\begin{equation}\label{eq:angle}
+ \phi_s=w[(1+q(1-s))\cos^2\phi-1],\qquad
+ \alpha-ws\le\phi(s)\le\alpha .
+\end{equation}
+Indeed the derivative is at least $-w$, while the right-hand side at
+$\alpha$ is $w(q(1-s)-4)/5\le0$. Its Lipschitz constant in the angle
+is at most $5w$, so Gronwall's inequality applied to
+$(\phi-\alpha)_+$ gives the upper bound. Since $\alpha-1/2>0$ and
+$\alpha<\pi/2$, both components are positive and $U\ge1$.
+
+The even core solution is $A\cos x$. Matching requires
+$(U,V)(1)=A(\cos a,\sin a)$, so the smallest nonnegative root is
+$a=\phi(1)$. The solution remains positive in the core and hence on
+the reflected line. Every other nonnegative root adds a positive
+integer multiple of $\pi$ to $a$ and introduces a core node. The angle
+stays in the same quadrant through $w=1/2$ and tends to $\alpha$ as
+$w\downarrow0$, in agreement with $\tan a=2$ at a sharp step.
+
+\medskip\noindent\textbf{Cancellation and the exact remainder.}
+Set
+\[
+ v(s)=\frac{4-q(1-s)}5,\qquad h=1-v,\qquad
+ P(s)=\int_0^s v(r)\,dr .
+\]
+Here $v$ is nondecreasing, $h$ is nonincreasing and $P(1)=e$.
+For $z=\alpha-\phi$ and $g(z)=\cos^2(\alpha-z)-\cos^2\alpha$,
+\eqref{eq:angle} gives
+\begin{equation}\label{eq:D}
+ z_s=w(v-5hg(z)),\qquad
+ D(s):=wP(s)-z(s)=5w\int_0^s h(r)g(z(r))\,dr .
+\end{equation}
+On $0\le z\le ws\le1/2$, we have
+$4/5\le g'(z)=\sin(2\alpha-2z)\le1$.
+In fact $\alpha>\pi/3>1$ implies $4\alpha>\pi+1$, so the argument
+lies between $\pi-2\alpha$ and $2\alpha$, with sine $4/5$ at both
+ends. Also $g''(z)=-2\cos(2\alpha-2z)\le6/5$. Integrating from zero
+using $g(0)=0$ and $g'(0)=4/5$ gives
+\[
+ 0\le 5g(z)-4z\le3z^2,\qquad 0\le g(z)\le z .
+\]
+It follows successively that $D\ge0$, $0\le z\le wP$ and
+$D(s)\le5w^2\int_0^s hP$. Hence $a=\alpha-ew+D(1)$ and the linear
+term cancels in $H$. Substituting $z=wP-D$ in the linear part of
+$5g(z)$ yields the identity
+\begin{align}
+ H-\alpha&=D(1)=Bw^2+R,\qquad B=4\int_0^1 hP ,\label{eq:B}\\
+ R&=w\int_0^1 h[5g(z)-4z]\,ds-4w\int_0^1 hD\,ds .\label{eq:R}
+\end{align}
+Since $\int_0^1 vP=e^2/2$, changing the order of integration in
+$\int_0^1P$ and using \eqref{eq:tails} gives
+\begin{equation}\label{eq:J}
+ B=4\int_0^1 t(1-F(t))\,dt-2e^2
+   =2\Var(T)=\tfrac45 J,\qquad
+ J=\int_0^1(1-t)(q-\step)\,dt .
+\end{equation}
+For the last equality subtract the same formula for the step, whose
+distribution is concentrated at $e$, and use $\int_0^1(q-\step)=0$.
+
+\medskip\noindent\textbf{Where monotonicity enters.}
+The two integrals in \eqref{eq:R} are nonnegative. For the first,
+$P(s)\le s v(s)$ and $(1-v)v^2\le4/27$ imply
+\[
+ R\le3w^3\int_0^1 hP^2\le3w^3\frac4{27}\int_0^1s^2\,ds
+ =\frac4{27}w^3 .
+\]
+For $r\le s$ we have $h(s)\le h(r)$, whence
+$h(s)h(r)P(r)\le r h(r)^2 v(r)\le4r/27$. Thus
+\[
+ R\ge-20w^3\int_0^1 h(s)\int_0^s h(r)P(r)\,dr\,ds
+ \ge-20w^3\frac4{27}\int_0^1\int_0^s r\,dr\,ds
+ =-\frac{40}{81}w^3.
+\]
+All comparisons hold at the upper endpoint and use only integrals
+across jumps. For a step the initial exterior portion keeps $\phi$
+constant and the core portion reduces it by $ew$. Thus $H=\alpha$
+and $R=0$, including the constant limits $e=0,1$.
+\end{proof}
+
+\paragraph{A positive error.}\label{sec:zero}
+Take $q=0$ throughout the layer, with jumps at both ends. Then
+$(U,V)(1)=(1+2w,2)$, $e=4/5$ and $B=8/25$. In particular
+\[
+ H=\arctan\!\frac{2}{1+2w}+\frac45 w,\qquad
+ R(1/8)=\frac{19}{200}-\arctan\!\frac{2}{21}>0 .
+\]
+Here $\tan(\alpha-a)=(2-8/5)/(1+16/5)=2/21$ on the branch in \eqref{eq:angle}. For $x=2/21$ the alternating
+upper bound $x-x^3/3+x^5/5$ is less than $19/200$. Thus a quadratic
+approximation that overestimates the threshold for one profile can
+underestimate it for another.
+
+\section{Recovering the known quadratic correction}\label{sec:prior}
+
+The coefficient in \eqref{eq:J} can be recovered from the interface
+reflection formula of Bagrets, Kravtsov and Ustinov (BKU) and from
+the film transfer matrix of Loran and Mostafazadeh (LM). In Section~5,
+LM (59)--(61) already give the reflection amplitude through second
+order for a layer facing a wall with a Robin boundary condition.
+Our exterior decay condition has this form. We impose even symmetry
+at the centre and express the correction in terms of the equal-area
+position and the variance. These calculations concern the local coefficient as
+$w\downarrow0$. Equation~\eqref{eq:R} controls the error over the full interval.
+
+BKU identify the second-order term in their reflection formula
+with the earlier N\'evot--Croce approximation (p.~2). We found no
+bound there on the tail beyond cubic order. In (46) on p.~8, LM give explicit factorial
+bounds for the coefficients $r_n^\pm$ in the bracketed matrix of (38).
+Their second-order expansion (49)--(51) leaves a remainder of order
+$w^3$. Bounding the displacement of the root selected by
+\eqref{eq:robin} requires a further estimate. We leave open whether
+one could also derive an explicit cubic error constant for the
+half-width from LM (46).
+
+In Lekner's 1982 abstract \cite{L82}, the relative correction to the
+reflection amplitude has the same quadratic form as in BKU. It involves
+the product of the two normal wavenumbers and the square of a length
+determined by the profile's deviation from a step. The 1984 abstract
+\cite{L84} describes integral invariants under shifts of the reference
+profile. We read only these two abstracts and have not compared
+the definitions of length.
+For quantum wells in a superlattice, Jiang and Lin \cite{JL} expanded
+the dispersion relation through second order in the thickness of
+linearly graded interfaces.
+
+W\"unsche \cite[pp.~265--266, 272, 276]{W} chooses the interface
+so that the zeroth moment of the potential minus the step vanishes
+in (6.3)--(6.5). For one transition from $-1$ to $4$, measured from
+the inner edge, this puts the step at $ew$ by \eqref{eq:area}.
+His second-order matching conditions (4.17) include the two first
+moments defined in (3.12). With his sign convention their sum is
+$-w^2\int_0^1(t-e)(q-\step)\,dt=w^2J$ by \eqref{eq:J}.
+
+On 21 December 2026 (UTC) we screened titles and citation records
+on arXiv, INSPIRE, OpenCitations, Semantic Scholar and Crossref
+without a lower date cutoff. We read BKU v1 and LM v1 in full and
+passages in fifteen other papers on scattering, acoustic thresholds,
+Pr\"ufer angles and Riccati estimates. On 22 December (UTC) we
+checked the two Lekner abstracts and passages in three more papers
+by Jiang and Lin, W\"unsche, and Lekner and Dorf.
+The versions and passages are listed in
+\texttt{SOURCES.md}. In this sample we found no two-sided bound
+\eqref{eq:uniform} for the first even, nodeless branch over the full
+family and width range. This comparison establishes no priority.
+
+\subsection{The phase required by the boundary conditions}\label{sec:phase}
+Let $M$ transfer $(u,u_x)^{\mathsf T}$ outwards from $a$ to $a+w$.
+The exterior data must lie on the line spanned by $(1,-2)^{\mathsf T}$.
+Hence the matching equation is
+\begin{equation}\label{eq:robin}
+ f(a,w)=(2,1)M(\cos a,-\sin a)^{\mathsf T}=0 .
+\end{equation}
+For the waves $e^{iy}+r e^{-iy}$ with $y=x-a$, write $(p,d)=(2,1)M$.
+Then $r=-(p+id)/(p-id)$ by the same decay condition. The row is
+real and nonzero by uniqueness of transfer. Thus the reflection
+intensity is always one and cannot determine $a$. The centre condition
+at $y=-a$ requires $r e^{2ia}=1$. Moving the reference point to the
+equal-area step changes the ratio to
+\begin{equation}\label{eq:rho}
+ \rho=r e^{-2iew},\qquad \rho e^{2iH}=1 .
+\end{equation}
+
+\subsection{Interface reflection}\label{sec:bku}
+BKU \cite[pp.~1--2, Eqs.~(1)--(6), (9), (10)]{BKU} use twice the
+normal wavenumber in their phase convention. With $Q_j$ denoting their wave numbers, the constant coefficients in
+our equation are $-Q_j^2/4$. For a single interface take $Q_1=2$, $Q_2=4i$ in that convention, so that the positive
+exponential on the right decays. The Fresnel ratio is
+$r_0=(2-4i)/(2+4i)=e^{-2i\alpha}$. Put $g_-(y)=F(y/w)$ and
+$g_+=1-g_-$. Reading the position integral in the Stieltjes sense,
+Eqs.~(9) and (10) give
+\begin{align*}
+ \delta&=\int_{\mathbb R}y\,dg_-(y)=ew,\\
+ \sigma^2&=2\iint_{x<y}g_-(x)g_+(y)\,dx\,dy
+ =\E[(Y-X)_+^2]=w^2\Var(T).
+\end{align*}
+Here $X,Y$ are independent copies of $wT$. The triangle
+$X\le x<y<Y$ has area $(Y-X)_+^2/2$, and exchangeability gives
+$\E[(Y-X)_+^2]=\E[(Y-X)^2]/2$. This calculation includes atoms.
+
+The terms through degree two in the exponent of BKU (6) become
+\[
+ iQ_1\delta-Q_1Q_2\sigma^2/2=2iew-4iw^2\Var(T).
+\]
+After the shift in \eqref{eq:rho} the remaining phase relative to
+$r_0$ is $-4w^2\Var(T)$ to this order. Dividing by $-2$ on the
+continuous branch through $\alpha$ recovers $B=2\Var(T)$.
+This identifies the correction in the formula. BKU (4) involves
+a logarithmic derivative of the local wavenumber, so direct use of
+that differential equation at a zero or a jump would require
+justification. The following transfer calculation avoids that division.
+
+\subsection{A regular transfer calculation}\label{sec:lm}
+In LM \cite[pp.~2--9, Eqs.~(1)--(3), (6), (7), (17), (22), (38), (46), (49)--(51)]{LM},
+use inner origin zero, unit wavenumber, film thickness $w$ and
+$\widehat\varepsilon=-q$. The moments in (49) are
+$u_j=\int_0^1t^j(-q-1)\,dt$. Write $\Delta$ for the layer value minus
+the equal-area step value. Then $\Delta u_0=0$ and
+$\Delta u_1=-\int_0^1 t(q-\step)\,dt=J$. In (50)--(51) the two
+off-diagonal entries have the same second-order coefficient $u_1$,
+giving
+\[
+ \Delta M_{\rm LM}=w^2J
+ \begin{pmatrix}0&1\\1&0\end{pmatrix}+O(w^3).
+\]
+Use the free waves at the right edge as a basis for the Cauchy data.
+With $C=\left(\begin{smallmatrix}1&1\\ i&-i\end{smallmatrix}\right)$,
+including the right-edge phase gives
+\[
+ M=C\diag(e^{iw},e^{-iw})M_{\rm LM}C^{-1},
+ \qquad \Delta M=w^2J\diag(1,-1)+O(w^3).
+\]
+To see regularity at zeros and jumps, compute the second coefficient
+directly from the ordered integral
+\[
+ [w^2]M=\int_{0<r<t<1} A(t)A(r)\,dr\,dt,\qquad
+ A(t)=\begin{pmatrix}0&1\\ q(t)&0\end{pmatrix}.
+\]
+It has diagonal entries
+$\int_0^1(1-t)q(t)\,dt$ and $\int_0^1tq(t)\,dt$ and zero off-diagonal
+entries. Each iterated term is bounded in row-sum norm by
+$(4w)^n/n!$, even for bounded profiles with jumps.
+
+Now impose \eqref{eq:robin}. The exact step residual is
+$f_{\rm st}=\exp(2(1-e)w)(2\cos H-\sin H)$, since the exterior
+row $(2,1)$ grows by this exponential across the outer part of the
+step. At $a_{\rm st}=\alpha-ew$,
+\[
+ \partial_a f_{\rm st}=-5\exp(2(1-e)w)\cos\alpha,\qquad
+ \Delta f=4Jw^2\cos\alpha+O(w^3).
+\]
+The derivative stays nonzero near $(\alpha,0)$. Expanding the simple
+root there gives $H-\alpha=a-a_{\rm st}=(4J/5)w^2+O(w^3)$, as in
+\eqref{eq:J}.
+
+Our decay condition is a special case of the Robin condition in LM's
+half-line problem \cite[Sec.~5, pp.~10--11, Eqs.~(59)--(61)]{LM}.
+With the wall at the outer edge and distance measured inwards,
+$u_x=-2u$ gives an inward derivative of $2u$. At unit wavenumber
+this is (59) with Robin coefficients $(2,-1)$. In (60) LM express the
+reflection amplitude through the transfer matrix and in (61) they
+expand it to second order for the Robin boundary.
+
+\subsection{Relation to the acoustic threshold}\label{sec:mp}
+Michel and Parentani (MP) derive the step threshold for a condensate
+in \cite[Sec.~II, pp.~2--4, Eqs.~(3), (4), (9), (11), (12)]{MP}.
+For a constant background amplitude $f_0$, flow speed $v_0$ and
+sound speed $c$, linearizing their stationary equation at fixed flux
+and chemical potential gives $u_{XX}=4(c^2-v_0^2)u$ for the amplitude
+perturbation $u=\delta f$ in physical distance $X$.
+Indeed, in their units $c^2=gf_0^2$, $\mu-V_{\rm ext}=c^2+v_0^2/2$,
+and the linearized coefficient is
+$-2(\mu-V_{\rm ext})+6c^2-3v_0^2$.
+With $k=2\sqrt{v_0^2-c_{\rm in}^2}$ and
+$\kappa=2\sqrt{c_{\rm out}^2-v_0^2}$ we use $x=kX$ and
+$\kappa/k=2$. The first step root in MP (9) then has $kL_0=\alpha$.
+
+In MP \cite[Sec.~III, pp.~8--9, between (17) and (18) and following
+Fig.~5]{MP}, $L$ remains half the length of the supersonic region.
+That endpoint need not be the equal-area point. MP report a generally
+linear shift in the transition scale $\lambda_g$ and a quadratic shift
+for profiles symmetric between the two regimes at small $\lambda_g/L_0$.
+Equation (18) describes the amplitude change as a function of $L-L_0$.
+Its simplifying condition gives $\kappa/k=1$, while the parameters of
+Fig.~5 give $\kappa^2/k^2=16/5$. Both differ from our choice.
+The trial profiles and the calibration of $\lambda_g$ to a physical
+layer thickness $\ell$ would be needed to compare finite widths.
+We make no such numerical comparison and do not identify $\lambda_g$
+with $w=k\ell$. Our threshold concerns static matching only. We draw
+no conclusion about the onset of dynamical instability.
+
+\section{A signed error for the symmetric cubic layer}\label{sec:cubic}
+
+Lekner and Dorf \cite[Sec.~5, p.~2094]{LD} give a cubic interpolation
+in (24) and its $s$-polarized transfer matrix through third order in
+thickness in (25). With both endpoint slopes zero, their interpolation
+weight is $3t^2-2t^3$. Set $\delta z_n=w$, $K^2=5$, $\omega/c=1$
+and $(\varepsilon_n,\varepsilon_{n+1})=(6,1)$. Then
+$q=K^2-\varepsilon=-1+5(3t^2-2t^3)$.
+To convert their matrix $M$ to our half-width, put $(p,d)=(2,1)M$
+as in Section~\ref{sec:phase}. Expanding
+$H-\alpha=w/2+\arctan((p-2d)/(d+2p))$ gives
+\[
+ H-\alpha=(\cTwo)w^2-\frac{5}{252}w^3+O(w^4).
+\]
+Thus the quadratic approximation overestimates $H$ for small $w>0$.
+Proposition~\ref{prop:cubic} establishes the sign and bounds the size
+of the error throughout $0<w\le\wMax$.
+
+\begin{proposition}\label{prop:cubic}
+For the profile $q(1-s)=4-15s^2+10s^3$ measured from the exterior,
+the branch in Theorem~\ref{thm:uniform} satisfies
+\begin{equation}\label{eq:cubic}
+ e=1/2,\qquad H=\alpha+(\cTwo)w^2+R,\qquad
+ \signedBounds \quad(0<w\le\wMax).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The derivative with respect to $s$ is $-30s(1-s)$, and the profile
+runs from $4$ to $-1$. In the outward coordinate $F(t)=3t^2-2t^3$
+with $F(1-t)=1-F(t)$. Equation~\eqref{eq:tails} gives
+$\E T=1/2$ and $\E T^2=3/10$. Thus $2(3/10-1/4)=\cTwo$ is an
+instance of the known quadratic correction.
+
+\medskip\noindent\textbf{Two comparison angles.}
+Use $U,V$ below for the endpoint values at $s=1$ in \eqref{eq:state}.
+For $b=-1/32,0$ set
+\begin{align}
+ A&=V-2U,\qquad C=U+2V,\qquad
+ \tau_b=-w/2+(\cTwo)w^2+bw^3,\notag\\
+ D_b&=A\cos\tau_b-C\sin\tau_b
+ =\sqrt{5}\sqrt{U^2+V^2}\sin(a-\alpha-\tau_b).\label{eq:det}
+\end{align}
+Here $-w/2\le\tau_b\le0$. Both angles $a$ and $\alpha+\tau_b$
+are in the first quadrant by \eqref{eq:angle}, so the sign of $D_b$
+is the sign of $R-bw^3$. It suffices to prove $D_{-1/32}>0>D_0$.
+
+\medskip\noindent\textbf{A polynomial and its tail.}
+Starting with $U_0=1,V_0=2$, compute the coefficients of $w^n$ in
+the layer state by integrating polynomials exactly,
+\begin{equation}\label{eq:picard}
+ U_{n+1}(s)=\int_0^s V_n(r)\,dr,\qquad
+ V_{n+1}(s)=\int_0^s q(1-r)U_n(r)\,dr .
+\end{equation}
+At $s=1$ these yield
+$A=-5w/2-2w^2+O(w^3)$ and $C=5+5w+O(w^2)$.
+Thus the coefficients of $D_b$ in degrees zero through two vanish.
+Write $d_j=[w^j]D_b$. Define $G_b$ by the series
+$\sum_{j\ge3}d_j w^{j-3}$, including $G_b(0)=d_3$.
+For $w>0$ this is $D_b/w^3$.
+
+For a power series $f$, the norm $\|f\|_2=\sum_j |f_j|2^j$ is
+submultiplicative. Induction in \eqref{eq:picard} gives
+$\max(|U_n(s)|,|V_n(s)|/2)\le(2s)^n/n!$.
+Hence $\|A\|_2\le4\exp(4)$ and $\|C\|_2\le5\exp(4)$.
+Since $\|\tau_b\|_2\le1+2/5+1/4<2$, each trigonometric factor
+has norm at most $\exp(2)$, and $\|D_b\|_2\le9\exp(6)<\majorant$.
+The tail in $D_b$ beyond degree $\degree$ is bounded by
+$\majorant(w/2)^{13}$, by factoring $(w/2)^{13}$ out of the weighted
+sum. Consequently, throughout a closed interval $[l,d]\subset[0,1/2]$,
+\begin{equation}\label{eq:tail}
+ \left|G_b(w)-\sum_{j=3}^{\degree}d_j w^{j-3}\right|
+ \le \frac{\majorant}{8}(d/2)^{10}.
+\end{equation}
+This argument removes the factor symbolically before interval evaluation.
+The box containing zero requires no division by an interval containing zero.
+
+\medskip\noindent\textbf{Rational certificate.}
+To reproduce Table~\ref{tab:cert}, write $\tau_b=\sum_{i=1}^3 t_iw^i$.
+Generate sine and cosine coefficients from $S_0=0$, $K_0=1$ by
+\[
+ n S_n=\sum_{i=1}^{\min(3,n)}i t_i K_{n-i},\qquad
+ n K_n=-\sum_{i=1}^{\min(3,n)}i t_i S_{n-i}.
+\]
+Convolve with $A,C$ as in \eqref{eq:det}. For each $b$, initialize
+$I=[d_{12},d_{12}]$. For $j=11,10,\ldots,3$ replace $I$ by
+$d_j+[l,d]I$, taking the least and greatest of all four endpoint
+products for the multiplication. Enlarge each end by the right-hand
+side of \eqref{eq:tail} and round outwards to multiples of $1/10000$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccc}
+\toprule
+$[l,d]$ & lower bound for $G_{-1/32}$ & lower bound for $-G_0$\\
+\midrule
+\certRows
+\bottomrule
+\end{tabular}
+\caption{Certified margins after inclusion of the Taylor tail.}\label{tab:cert}
+\end{table}
+
+The rational arithmetic in \texttt{replay/verify.py} reconstructs
+these enclosures and checks containment in the two intervals per row
+of \texttt{replay/certificate.json}. The table uses the lower
+endpoint of the first and the negative upper endpoint of the second.
+The four closed intervals meet at their endpoints and cover $[0,1/2]$.
+Both columns are strictly positive. Multiplication by $w^3$ for $w>0$
+and the angle comparison in \eqref{eq:det} prove \eqref{eq:cubic},
+including $w=1/2$. At zero the unscaled error is zero.
+\end{proof}
+
+\subsection{Scope of formal verification}\label{sec:lean}
+The seven theorems in \texttt{formal/Cubic.lean} concern only the cubic
+profile. The Lean declarations \texttt{phasePrimitives} and \texttt{endpoints}
+check formal polynomial identities and endpoint values for the phase
+primitives. Theorems \texttt{momentInputs} and \texttt{moments}
+check the polynomial inputs and rational coefficient sums for three
+moments after clearing denominators. Given $H-\alpha=(\cTwo)w^2+R$ and
+the following bounds, which are weaker than \eqref{eq:cubic},
+\[
+ -19w^3/504\le R\le w^3/84,
+\]
+\texttt{fromRemainder} and \texttt{widthBounds} imply
+$w^2/16<H-\alpha<w^2/8$ for $0<w\le1/2$, first with denominators
+cleared and then in an ordered field. Theorem \texttt{zeroAttack}
+checks the failure of the strict lower inequality at zero.
+The ODE comparison and the interval proof of the strict signed bound
+are outside these declarations. The family theorem has no Lean
+formalization. Lean 4.35.0 type-checked all seven declarations on 2026-12-22.
+Each uses only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\paragraph{Conclusion.}
+The variance fixes the quadratic prediction. The error bounds in
+\eqref{eq:uniform} are uniform in the profile and improve both sides of
+the elementary estimate exactly when $w<(27/8)\Var(T)$.
+The symmetric cubic prediction always lies above the
+static threshold on the stated interval. The constant layer in
+Section~\ref{sec:family} shows why the direction of this error matters
+when changing profiles.
+
+\paragraph{Acknowledgments.}
+We thank Bagrets, Kravtsov and Ustinov for the reflection formulas,
+Loran and Mostafazadeh for their transfer expansion, and Michel and
+Parentani for the acoustic threshold that motivated this comparison.
+
+\paragraph{Methods and responsibility.}
+AI agents assisted with source comparison, derivations and interval
+verification. Codex prepared the manuscript and checked the calculations.
+Tatsuhiko Takimoto takes responsibility for the content. This work
+has not undergone human peer review. See
+\texttt{VERIFICATION-RECORD.md} for the checks performed.
+
+\clearpage
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BKU}
+N.~V.~Bagrets, E.~A.~Kravtsov and V.~V.~Ustinov, Reflections Function Method In the X - Ray Reflectometry,
+arXiv:cond-mat/0205087v1 (2002), pp.~1--2.\par
+\url{https://arxiv.org/pdf/cond-mat/0205087v1}
+\bibitem{LM}
+F.~Loran and A.~Mostafazadeh, Low-frequency scattering defined by the Helmholtz equation in one dimension,
+arXiv:2105.07895v1 (2021), pp.~2--11.\par
+\url{https://arxiv.org/pdf/2105.07895v1}
+\bibitem{MP}
+F.~Michel and R.~Parentani,
+Saturation of black hole lasers in Bose--Einstein condensates,
+Phys.\ Rev.\ D \textbf{88}, 125012 (2013).
+arXiv:1309.5869v2, pp.~2--4, 8--9.\par
+\url{https://arxiv.org/pdf/1309.5869v2}
+\bibitem{L82}
+J.~Lekner, Reflection of long waves by interfaces,
+Physica A \textbf{112}, 544--556 (1982). Abstract only.\par
+\url{https://doi.org/10.1016/0378-4371(82)90195-9}
+\bibitem{L84}
+J.~Lekner, Invariant formulation of the reflection of long waves by interfaces,
+Physica A \textbf{128}, 229--252 (1984). Abstract only.\par
+\url{https://doi.org/10.1016/0378-4371(84)90089-X}
+\bibitem{JL}
+H.~X.~Jiang and J.~Y.~Lin, Band structure of superlattice with graded
+interfaces, J.~Appl.\ Phys.\ \textbf{61}, 624 (1987).\par
+\url{https://doi.org/10.1063/1.338214}
+\bibitem{W}
+A.~W\"unsche, Boundary Conditions for Sturm-Liouville Equation with
+Transition Regions and Barriers or Wells,
+Adv.\ Pure Math.\ \textbf{11}, 254--295 (2021).\par
+\url{https://doi.org/10.4236/apm.2021.114018}
+\bibitem{LD}
+J.~Lekner and M.~C.~Dorf, Matrix methods for the calculation of
+reflection amplitudes, J.~Opt.\ Soc.\ Am.\ A \textbf{4}, 2092--2095 (1987).\par
+\url{https://doi.org/10.1364/JOSAA.4.002092}
+\end{thebibliography}
+\end{document}

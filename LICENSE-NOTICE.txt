@@ -1,0 +1,1 @@
+Tatsuhiko Takimoto licenses the Python and Lean source and workflow under Apache-2.0 (LICENSE). The paper in source and PDF, documentation, metadata, tables and certificate are licensed under CC BY 4.0 (CC-BY-4.0.txt). Cited third-party works remain subject to their own terms and are not distributed here.
